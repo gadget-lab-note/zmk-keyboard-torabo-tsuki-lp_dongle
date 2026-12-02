@@ -25,3 +25,17 @@ include:
     artifact-name: torabo_tsuki_lp_double_ball_right_central
   - board: bmp_boost
     shield: settings_reset
+  # --- ここから、ドングル化のために追加 ---
+  - board: nice_nano_v2
+    shield: torabo_tsuki_lp_dongle dongle_display
+    snippet: "studio-rpc-usb-uart input-split-listener"
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    artifact-name: torabo_tsuki_lp_dongle
+  - board: bmp_boost
+    shield: torabo_tsuki_lp_right
+    snippet: "studio-rpc-usb-uart input-trackball input-split"
+    artifact-name: torabo_tsuki_lp_right_ball_peripheral
+  - board: nice_nano_v2
+    shield: settings_reset
+    snippets: nrf52840-nosd
+    artifact-name: dongle_settings_reset
